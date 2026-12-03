@@ -1,23 +1,33 @@
-/* Question 5: counterparty line chart. Scoped with the q5- prefix. */
-#q5-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; font-size: 14px; }
-#q5-controls select { padding: 6px 10px; border: 1px solid #cbd9c8; border-radius: 4px; background: #fff; font: inherit; }
+/* Question 5: bed-days trail plot. Everything uses the q5- prefix and the site variables from style.css. */
 
-#q5-chart { position: relative; width: 100%; max-width: 900px; margin: 12px auto 0; }
-#q5-chart svg { display: block; width: 100%; height: auto; }
-
-.q5-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 8px; font-size: 13px; }
-.q5-legend-item { display: inline-flex; align-items: center; gap: 6px; }
-.q5-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; }
-
-.q5-grid line { stroke: #e1e6dd; }
-.q5-grid .domain { display: none; }
-.q5-axis-label { font-size: 12px; fill: #5a665d; }
-.q5-guide { stroke: #879088; stroke-dasharray: 3 3; pointer-events: none; }
-
-.q5-tooltip {
-  position: absolute; pointer-events: none; padding: 9px 12px;
-  background: #222; color: #fff; border-radius: 5px; font-size: 13px; line-height: 1.5; z-index: 5;
+#q5-controls { margin: 14px 0 6px; }
+.q5-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.q5-row label { color: #4e5e53; font-family: var(--mono, monospace); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.q5-row input[type="range"] { width: 240px; max-width: 100%; accent-color: var(--green, #2d6449); }
+.q5-btn, .q5-select {
+  padding: 8px 12px; border: 1px solid #cbd4c9; border-radius: 2px; color: var(--ink, #202725); background: #fff; font: inherit; font-size: 12px; cursor: pointer;
 }
+.q5-btn { min-width: 64px; }
+.q5-btn:hover { border-color: var(--green, #2d6449); color: var(--green, #2d6449); }
+.q5-btn:focus-visible, .q5-select:focus-visible, .q5-row input:focus-visible { outline: 3px solid #94b8a1; outline-offset: 2px; }
 
-#q5-summary { margin: 12px 0 0; font-size: 14px; }
-.q5-error { padding: 12px; border: 1px solid #e4cfc8; border-radius: 6px; background: #fffaf8; color: #865040; }
+#q5-chart { position: relative; width: 100%; max-width: 900px; margin: 14px auto 0; }
+#q5-chart svg { display: block; width: 100%; height: auto; }
+#q5-chart circle:focus { stroke: #202725; stroke-width: 3px; outline: none; }
+#q5-chart circle { cursor: help; }
+
+.q5-grid line { stroke: #e7ebe5; stroke-dasharray: 2 4; }
+#q5-chart .tick text { fill: #5c685f; font-family: var(--sans, sans-serif); font-size: 11px; }
+.q5-axis-label { fill: #536258; font-family: var(--sans, sans-serif); font-size: 11px; }
+.q5-break-note { margin: 8px 0 0; color: #7a847d; font-size: 10px; line-height: 1.7; }
+
+.q5-tooltip { position: absolute; z-index: 5; max-width: 240px; padding: 9px 11px; border: 1px solid #43584b; border-radius: 2px; color: #fff; background: #263a2f; font-size: 11px; line-height: 1.55; pointer-events: none; }
+
+#q5-summary { margin: 16px 0 0; padding: 13px 15px; border-left: 3px solid var(--green, #2d6449); background: #e2eadf; font-size: 12px; line-height: 1.7; }
+
+.q5-table-wrap { overflow-x: auto; margin-top: 16px; }
+.q5-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.q5-table caption { text-align: left; padding-bottom: 6px; color: var(--muted, #68716b); font-size: 10px; }
+.q5-table th, .q5-table td { padding: 7px 9px; border-bottom: 1px solid var(--line, #dfe2da); text-align: left; white-space: nowrap; }
+.q5-table thead th { color: var(--green, #2d6449); font-family: var(--mono, monospace); font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
+.q5-table tbody th { font-weight: 700; }
