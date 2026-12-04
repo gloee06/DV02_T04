@@ -15,7 +15,7 @@
   }
   function clean(rows) {
     return rows.map(function (r) {
-      return { g: r.Jurisdiction, y: +r.Calendar_year, cases: +r.Cases, bd: +r.BedDays, avg: +r.AvgBedDays };
+      return { g: r.Jurisdiction || r.Group, y: +(r.Calendar_year || r.Year), cases: +r.Cases, bd: +r.BedDays, avg: +r.AvgBedDays };
     }).filter(function (d) { return d.g && isFinite(d.y) && isFinite(d.bd) && isFinite(d.avg); });
   }
 
@@ -146,7 +146,7 @@
     var rows = null;
     try { rows = typeof loadDataset === 'function' ? await loadDataset(DATA_URL) : await d3.csv(DATA_URL); } catch (e) { rows = null; }
     var data = rows && rows.length ? clean(rows) : [];
-    if (!data.length) data = clean(embeddedRows());
+    if (!data.length || new Set(data.map(function (d) { return d.g; })).size < 8) data = clean(embeddedRows());
     renderQ5Chart(data, CHART_ID);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
